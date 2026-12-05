@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulado de After Effects</title>
+<style>
+:root{--bg:#0f1117;--card:#181b25;--line:#2a2f3f;--tx:#eef0f6;--mut:#9aa1b5;--ac:#7c5cff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:20px 16px 90px}
+h1{font-size:26px;margin:8px 0 4px}.sub{color:var(--mut);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.card.err{border-color:#ff5d6c}
+label.f{display:block;font-size:14px;color:var(--mut);margin:0 0 10px}
+input[type=text]{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0f1117;color:var(--tx);font-size:16px;margin-top:4px}
+.q{font-weight:600;margin:0 0 10px}.q span{color:var(--ac)}
+.o{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer}
+.o:has(input:checked){border-color:var(--ac);background:#221f3a}
+.o input{margin-top:5px;accent-color:var(--ac)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#0f1117ee;border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center}
+.bar .p{color:var(--mut);font-size:14px}
+button{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:12px 22px;font-size:16px;font-weight:600;cursor:pointer}
+button:disabled{opacity:.5}
+#msg{color:#ff8a95;text-align:center;margin:8px 0}
+.done{text-align:center;padding:40px 10px}.done h2{font-size:24px}
+</style></head><body><div class="w" id="app">
+<h1>Simulado de After Effects</h1>
+<p class="sub">20 questões, 0,1 ponto cada, valendo 2,0 pontos. Uma única alternativa correta por questão. Atalhos em Windows (no Mac: Ctrl vira Cmd, Alt vira Option).</p>
+<div class="card"><label class="f">Nome completo<input type="text" id="nome" autocomplete="name"></label>
+<label class="f" style="margin:0">Turma<input type="text" id="turma"></label></div>
+<div id="qs"></div><div id="msg"></div>
+<div class="bar"><span class="p" id="prog">0 de 20</span><button id="send">Enviar respostas</button></div>
+</div>
+<script>
+var API='https://script.google.com/macros/s/AKfycbwBAW-1R7J5uo7gJeWCEKbxUnDzKPX30jQp1yqTfCUnZdr3PLiBjveDTot7ye9S6rgd/exec';
+var Q=[
+["Qual atalho cria uma nova composição no After Effects (Windows)?","Ctrl + K","Ctrl + N","Ctrl + Shift + N","Ctrl + M"],
+["Qual tecla exibe apenas a propriedade Position (Posição) da camada selecionada?","S","R","P","T"],
+["Qual atalho mostra a propriedade Opacity (Opacidade)?","O","T","P","A"],
+["Qual atalho mostra todas as propriedades que têm keyframes na camada selecionada?","U","K","E","UU"],
+["Para suavizar a entrada e a saída de keyframes selecionados (Easy Ease), usa-se:","F5","F7","F9","F12"],
+["Para que serve a função Pre-compose (Ctrl + Shift + C)?","Exportar o vídeo final","Agrupar camadas dentro de uma nova composição","Duplicar a camada","Remover o fundo do vídeo"],
+["Qual é a principal função de um Null Object (Objeto Nulo)?","Gerar sons","Criar texto 3D","Servir de camada invisível para controlar outras camadas por parentesco (Parent)","Aplicar cor ao fundo"],
+["Qual recurso permite que uma camada siga o movimento de outra?","Parent & Link (Parentesco)","Time Remap","Render Queue","Track Matte"],
+["No Track Matte, a opção Alpha Matte usa:","O brilho da camada acima","O canal alfa (transparência) da camada acima","A cor vermelha da camada abaixo","O áudio da camada acima"],
+["O que a expressão wiggle(2, 50) faz em uma propriedade?","Move a camada 2 pixels por 50 segundos","Faz a propriedade variar aleatoriamente, 2 vezes por segundo, com amplitude de 50","Repete a animação 50 vezes","Cria 2 cópias da camada"],
+["Em uma Shape Layer, qual recurso é muito usado para animar o traçado de uma linha aparecendo?","Trim Paths","Roughen Edges","Time Remap","Warp Stabilizer"],
+["Qual é a resolução padrão do formato Full HD?","1280 x 720","1920 x 1080","3840 x 2160","1080 x 1920"],
+["Qual atalho envia a composição ativa para a fila de renderização (Render Queue)?","Ctrl + M","Ctrl + R","Ctrl + E","Ctrl + Shift + R"],
+["Quais teclas definem o início e o fim da Work Area (área de trabalho) na linha do tempo?","I e O","B e N","Q e W","J e K"],
+["Qual é a função de uma Adjustment Layer (Camada de Ajuste)?","Aplicar seus efeitos a todas as camadas abaixo dela","Ajustar apenas o volume","Converter vídeo em GIF","Bloquear camadas"],
+["Qual atalho abre o Graph Editor (Editor de Gráficos) para ajustar curvas de velocidade?","Shift + F3","Ctrl + G","F3","Alt + G"],
+["Qual atalho divide (corta) a camada selecionada no marcador de tempo atual?","Ctrl + K","Ctrl + Shift + D","Ctrl + D","Alt + S"],
+["O que a opção Motion Blur (Desfoque de Movimento) faz?","Adiciona ruído ao vídeo","Simula o borrão natural de objetos em movimento rápido","Estabiliza imagens tremidas","Aumenta a resolução"],
+["Qual tecla exibe a propriedade Anchor Point (Ponto de Ancoragem)?","N","H","A","C"],
+["Qual expressão faz uma animação com keyframes se repetir continuamente?","loopOut()","time*100","wiggle()","valueAtTime()"]];
+var L='ABCD',box=document.getElementById('qs'),h='';
+Q.forEach(function(q,i){h+='<div class="card" id="c'+i+'"><p class="q"><span>'+(i+1)+'.</span> '+q[0]+'</p>';
+for(var j=1;j<=4;j++)h+='<label class="o"><input type="radio" name="q'+i+'" value="'+L[j-1]+'"><div><b>'+L[j-1]+')</b> '+q[j]+'</div></label>';h+='</div>';});
+box.innerHTML=h;
+function ans(){var s='';for(var i=0;i<20;i++){var c=document.querySelector('input[name=q'+i+']:checked');s+=c?c.value:'-';}return s;}
+function upd(){document.getElementById('prog').textContent=(ans().replace(/-/g,'').length)+' de 20';}
+document.addEventListener('change',upd);
+document.getElementById('send').onclick=function(){
+ var m=document.getElementById('msg'),b=this,n=document.getElementById('nome').value.trim(),t=document.getElementById('turma').value.trim(),a=ans();
+ m.textContent='';document.querySelectorAll('.card.err').forEach(function(x){x.classList.remove('err')});
+ if(!n||!t){m.textContent='Preencha nome e turma.';window.scrollTo(0,0);return;}
+ var miss=[];for(var i=0;i<20;i++)if(a[i]==='-'){miss.push(i+1);document.getElementById('c'+i).classList.add('err');}
+ if(miss.length){m.textContent='Faltou responder: '+miss.join(', ')+'.';document.getElementById('c'+(miss[0]-1)).scrollIntoView({behavior:'smooth',block:'center'});return;}
+ if(!confirm('Enviar suas respostas? Depois de enviar não dá para alterar.'))return;
+ b.disabled=true;b.textContent='Enviando...';
+ fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({nome:n,turma:t,respostas:a})})
+ .then(function(r){return r.json()}).then(function(j){
+  if(!j.ok)throw 0;
+  var msg='<div class="done"><h2>Respostas enviadas!</h2><p>Obrigado, '+n.replace(/[<>&]/g,'')+'. Seu professor vai divulgar a nota.</p></div>';
+  if(j.nota!==undefined)msg='<div class="done"><h2>Respostas enviadas!</h2><p>Você acertou '+j.acertos+' de 20. Nota: '+String(j.nota).replace('.',',')+' de 2,0.</p></div>';
+  document.getElementById('app').innerHTML=msg;window.scrollTo(0,0);
+ }).catch(function(){b.disabled=false;b.textContent='Enviar respostas';m.textContent='Não foi possível enviar. Verifique a internet e tente de novo.';});
+};
+</script></body></html>
